@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch, MagicMock
-from apps.pipeline import main
+from apps.db_pipeline import main
 
 
 class TestPipeline(unittest.TestCase):
