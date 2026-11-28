@@ -81,14 +81,14 @@ def process_expense_file_wrapper(input_dir, processed_dir, fetched_rates):
             df = pd.read_csv(input_expense_file)
             validate_input_expense_file(df)
 
-            apply_exchange_rate_conversions(df=df, fetched_rates=fetched_rates)
+            processed_df = apply_exchange_rate_conversions(df=df, fetched_rates=fetched_rates)
 
             create_directory(processed_dir)
 
             # Append a timestamp to the processed file name to avoid overwriting existing files
             now = pd.Timestamp.now().strftime("%Y%m%d_%H%M%S")
             processed_file_path = processed_dir / f"{input_expense_file.stem}_{now}.csv"
-            df.to_csv(processed_file_path, index=False)
+            processed_df.to_csv(processed_file_path, index=False)
 
             processed_files.append(processed_file_path)
 

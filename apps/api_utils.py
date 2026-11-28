@@ -74,3 +74,5 @@ def apply_exchange_rate_conversions(df, fetched_rates):
     df["Amount_in_GBP"] = (df["amount"] * df["GBP_rate"]).round(2)
 
     df["rate_date"] = rate_date
+
+    return df
