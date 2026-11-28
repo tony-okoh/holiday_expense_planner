@@ -31,12 +31,13 @@ def main():
         processed_expense_files, invalid_files = process_expense_file_wrapper(input_dir=INPUT_DIR,
                                                                               processed_dir=PROCESSED_DIR,
                                                                               fetched_rates=fetched_rates)
-
-        for invalid_file in invalid_files:
-            move_invalid_expense_file_to_quarantine(
-                invalid_file_path=invalid_file,
-                quarantine_dir=REJECTED_DIR,
-            )
+        if invalid_files:
+            log(f"Invalid expense files found: {invalid_files}")
+            for invalid_file in invalid_files:
+                move_invalid_expense_file_to_quarantine(
+                    invalid_file_path=invalid_file,
+                    quarantine_dir=REJECTED_DIR,
+                )
         else:
             log("No invalid expense files.")
     else:

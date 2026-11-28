@@ -1,6 +1,6 @@
 import pandas as pd
 
-from apps.api_utils import log
+from apps.api_utils import apply_exchange_rate_conversions, log
 from constants.project_constants import EXPECTED_INPUT_EXPENSE_COLUMNS
 
 
@@ -81,12 +81,7 @@ def process_expense_file_wrapper(input_dir, processed_dir, fetched_rates):
             df = pd.read_csv(input_expense_file)
             validate_input_expense_file(df)
 
-            rates_data = fetched_rates["rates"]
-            rate_date = fetched_rates["date"]
-
-            df["GBP_rate"] = df["currency"].map(rates_data)
-            df["Amount_in_GBP"] = df["amount"] * df["GBP_rate"]
-            df["rate_date"] = rate_date
+            apply_exchange_rate_conversions(df=df, fetched_rates=fetched_rates)
 
             create_directory(processed_dir)
 
