@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from apps import file_utils
-from apps.api_utils import fetch_exchange_rates
+from apps.file_utils import move_invalid_expense_file_to_quarantine, process_expense_file_wrapper
+from apps.api_utils import fetch_exchange_rates, log
 
 # Resolve the current user's Documents directory
 DOCUMENTS_DIR = Path.home() / "Documents"
@@ -10,7 +10,7 @@ DOCUMENTS_DIR = Path.home() / "Documents"
 LOCAL_DATA_DIR = DOCUMENTS_DIR / "holiday_expense_planner"
 
 # Input and output locations
-INPUT_DIR = LOCAL_DATA_DIR / "input_holiday_expense"
+INPUT_DIR = LOCAL_DATA_DIR / "holiday_expense"
 PROCESSED_DIR = LOCAL_DATA_DIR / "processed_holiday_expense"
 REJECTED_DIR = LOCAL_DATA_DIR / "rejected_expense"
 
@@ -25,24 +25,25 @@ def main():
     """
     # Fetch and store exchange rates
     fetched_rates = fetch_exchange_rates()
-    print("Fetched exchange rates:", fetched_rates)
+    log("Fetched exchange rates:", fetched_rates)
     if fetched_rates:
         # Process and store expenses
-        processed_expense_file = file_utils.process_expense_file_wrapper(INPUT_DIR, fetched_rates)
-        if processed_expense_file:
-            file_utils.store_processed_expense_file(
-                processed_expense_file,
-                None,
-                PROCESSED_DIR,
-                REJECTED_DIR,
+        processed_expense_files, invalid_files = process_expense_file_wrapper(input_dir=INPUT_DIR,
+                                                                              processed_dir=PROCESSED_DIR,
+                                                                              fetched_rates=fetched_rates)
+
+        for invalid_file in invalid_files:
+            move_invalid_expense_file_to_quarantine(
+                invalid_file_path=invalid_file,
+                quarantine_dir=REJECTED_DIR,
             )
         else:
-            print("No valid expense files to process.")
+            log("No invalid expense files.")
     else:
-        print("Failed to fetch exchange rates. Exiting...")
+        log("Failed to fetch exchange rates. Exiting...", level="ERROR")
         return
 
-    print("Pipeline executed successfully.")
+    log("Pipeline executed successfully.")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 from apps import database_utils as db_utils
-from apps.api_utils import fetch_exchange_rates
+from apps.api_utils import fetch_exchange_rates, log
 
 
 def main():
@@ -25,15 +25,8 @@ def main():
         print("Failed to fetch exchange rates. Exiting...")
         return
 
-    # Define expenses (example data)
-    expenses = [
-        {"id": 1, "category": "hotel", "country": "US", "currency": "USD", "amount": 500},
-        {"id": 2, "category": "food", "country": "US", "currency": "EUR", "amount": 200},
-        {"id": 3, "category": "taxi", "country": "US", "currency": "JPY", "amount": 100},
-    ]
-
     # Process and store expenses
-    db_utils.process_expenses(expenses, rate_date)
+    # db_utils.process_expenses(expenses, rate_date)
 
     print("Pipeline executed successfully.")
 
