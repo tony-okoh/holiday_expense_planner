@@ -30,6 +30,9 @@ def does_expense_file_exist(file_path):
     if file_path.exists():
         log(f"Expense file exists: {file_path}")
         return True
+    else:
+        log(f"Expense file does not exist: {file_path}", level="ERROR")
+        return False
 
 
 def validate_input_expense_file(input_file_df):
@@ -78,18 +81,24 @@ def process_expense_file_wrapper(input_dir, processed_dir, fetched_rates):
                     f"Expense file does not exist: {input_expense_file}"
                 )
 
+            # Read the input expense file into a DataFrame and validate its structure
             df = pd.read_csv(input_expense_file)
             validate_input_expense_file(df)
 
+            # Apply exchange rate conversions to the DataFrame
             processed_df = apply_exchange_rate_conversions(df=df, fetched_rates=fetched_rates)
 
+            # Ensure the processed directory exists before saving the file
             create_directory(processed_dir)
 
             # Append a timestamp to the processed file name to avoid overwriting existing files
             now = pd.Timestamp.now().strftime("%Y%m%d_%H%M%S")
             processed_file_path = processed_dir / f"{input_expense_file.stem}_{now}.csv"
+
+            # Save the processed DataFrame to the processed directory as a CSV file
             processed_df.to_csv(processed_file_path, index=False)
 
+            # Append the processed file path to the list of processed files
             processed_files.append(processed_file_path)
 
         except Exception as e:
@@ -100,7 +109,12 @@ def process_expense_file_wrapper(input_dir, processed_dir, fetched_rates):
 
 
 def move_invalid_expense_file_to_quarantine(invalid_file_path, quarantine_dir):
-    """Move an invalid input expense file to the quarantine directory."""
+    """
+    Move an invalid input expense file to the quarantine directory.
+    :param invalid_file_path: Path of the invalid expense file to move.
+    :param quarantine_dir: Directory to move the invalid expense file to.
+    """
+    # Ensure the quarantine directory exists before moving the file
     create_directory(quarantine_dir)
 
     now = pd.Timestamp.now().strftime("%Y%m%d_%H%M%S")
