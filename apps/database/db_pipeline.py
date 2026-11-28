@@ -1,5 +1,5 @@
-from apps import database_utils as db_utils
-from apps.api_utils import fetch_exchange_rates, log
+from apps.database import database_utils as db_utils
+from apps.api_utils import fetch_exchange_rates
 
 
 def main():

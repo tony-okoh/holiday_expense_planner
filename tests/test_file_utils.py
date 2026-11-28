@@ -143,8 +143,8 @@ class TestFileUtils(unittest.TestCase):
                 "category": ["Hotel"],
                 "currency": ["USD"],
                 "amount": [100.0],
-                "GBP_rate": [1.3122],
-                "Amount_in_GBP": [131.22],
+                "GBP_rate": [0.762079],
+                "Amount_in_GBP": [76.21],
                 "rate_date": ["2026-11-27"],
             }
         )

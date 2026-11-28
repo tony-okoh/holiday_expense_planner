@@ -12,7 +12,7 @@ LOCAL_DATA_DIR = DOCUMENTS_DIR / "holiday_expense_planner"
 # Input and output locations
 INPUT_DIR = LOCAL_DATA_DIR / "holiday_expense"
 PROCESSED_DIR = LOCAL_DATA_DIR / "processed_holiday_expense"
-REJECTED_DIR = LOCAL_DATA_DIR / "rejected_expense"
+REJECTED_DIR = LOCAL_DATA_DIR / "rejected"
 
 
 def main():

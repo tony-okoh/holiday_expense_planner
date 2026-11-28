@@ -47,7 +47,7 @@ class TestFilePipeline(unittest.TestCase):
         mock_move_invalid_file.assert_called_once()
         call_kwargs = mock_move_invalid_file.call_args.kwargs
         self.assertEqual(call_kwargs["invalid_file_path"], invalid_file)
-        self.assertIn("rejected_expense", str(call_kwargs["quarantine_dir"]))
+        self.assertIn("rejected", str(call_kwargs["quarantine_dir"]))
         mock_log.assert_any_call(f"Invalid expense files found: {[invalid_file]}")
 
     @patch("apps.file_pipeline.log")

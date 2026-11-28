@@ -78,23 +78,26 @@ Place input CSV files in:
 
 Each CSV must contain these columns:
 
-| Column | Description | Example |
-|---|---|---|
-| `country` | Destination or expense country | USA |
-| `category` | Expense category | Hotel |
-| `currency` | Three-letter ISO currency code | USD |
-| `amount` | Expense amount | 100.00 |
+| Column     | Description                    | Example |
+|------------|--------------------------------|---------|
+| `country`  | Destination or expense country | USA     |
+| `category` | Expense category               | Hotel   |
+| `currency` | Three-letter ISO currency code | USD     |
+| `amount`   | Expense amount                 | 100.00  |
 
 Example `expenses.csv`:
 
 ```csv
 country,category,currency,amount
 USA,Hotel,USD,100.00
+USA,Food,USD,50.00
+USA,Transport,USD,30.00
 Germany,Food,EUR,50.50
-UK,Transport,GBP,30.00
+Germany,Transport,EUR,20.00
+Germany,Hotel,EUR,120.00
 ```
 
-Additional columns are allowed. Processed CSVs include:
+Processed CSVs include:
 
 - `GBP_rate`
 - `Amount_in_GBP`
@@ -110,11 +113,11 @@ python apps/file_pipeline.py
 
 The pipeline uses the following directories:
 
-| Purpose | Location |
-|---|---|
-| Input files | `~/Documents/holiday_expense_planner/holiday_expense` |
-| Processed files | `~/Documents/holiday_expense_planner/processed_holiday_expense` |
-| Rejected/invalid files | `~/Documents/holiday_expense_planner/rejected_expense` |
+| Purpose                | Location                                                        |
+|------------------------|-----------------------------------------------------------------|
+| Input files            | `~/Documents/holiday_expense_planner/holiday_expense`           |
+| Processed files        | `~/Documents/holiday_expense_planner/processed_holiday_expense` |
+| Rejected/invalid rates | `~/Documents/holiday_expense_planner/rejected`                  |
 
 Processed filenames include a timestamp, for example:
 
@@ -122,7 +125,7 @@ Processed filenames include a timestamp, for example:
 expenses_20261128_143015.csv
 ```
 
-## Running the Database Pipeline
+## Running the Database Pipeline - PENDING DEVELOPMENT
 
 The database pipeline can also be run directly:
 
@@ -147,8 +150,9 @@ Database tables include:
 holiday_expense_planner/
 ├── apps/
 │   ├── api_utils.py          # API requests and GBP conversion helpers
-│   ├── db_pipeline.py        # Database pipeline entry point
-│   ├── database_utils.py     # SQLite initialisation and CRUD helpers
+│   ├── database/
+│   │   ├── db_pipeline.py    # Database pipeline entry point
+│   │   └── database_utils.py # SQLite initialisation and CRUD helpers
 │   ├── file_pipeline.py      # File-processing pipeline entry point
 │   └── file_utils.py         # CSV validation and file processing helpers
 ├── constants/
@@ -157,8 +161,9 @@ holiday_expense_planner/
 │   └── holiday_expenses.db   # SQLite database
 ├── tests/
 │   ├── test_api_utils.py
-│   ├── test_database_utils.py
-│   ├── test_db_pipeline.py
+│   ├── database/
+│   │   ├── test_database_utils.py
+│   │   └── test_db_pipeline.py
 │   ├── test_file_pipeline.py
 │   └── test_file_utils.py
 └── README.md

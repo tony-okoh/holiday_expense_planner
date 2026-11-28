@@ -1,13 +1,10 @@
 import unittest
 from unittest.mock import patch, MagicMock
-from apps.database_utils import (
+from apps.database.database_utils import (
     initialize_database,
     create_tables,
     store_exchange_rates,
     store_expense,
-    get_single_exchange_rate_from_db,
-    get_expenses_from_db,
-    get_exchange_rates_from_db,
 )
 
 

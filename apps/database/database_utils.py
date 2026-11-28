@@ -3,7 +3,7 @@ import sqlite3
 
 def initialize_database():
     # Initialize SQLite database
-    connection = sqlite3.connect("../database/holiday_expenses.db")
+    connection = sqlite3.connect("../../database/holiday_expenses.db")
     cursor = connection.cursor()
     return connection, cursor
 
